@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Details | Omar Cars</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#111111">
+    <style>
+        :root {
+            --main-color: #e63946;
+            --dark-color: #101418;
+            --light-bg: #f5f6f8;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light-bg);
+            color: #222;
+        }
+
+        .navbar {
+            background: var(--dark-color);
+        }
+
+        .navbar-brand span {
+            color: var(--main-color);
+        }
+
+        .navbar .nav-link {
+            color: #ddd;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--main-color);
+        }
+
+        .breadcrumb a {
+            color: var(--main-color);
+            text-decoration: none;
+        }
+
+        .details-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .car-main-image {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            max-height: 520px;
+            object-fit: cover;
+        }
+
+        .car-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--main-color);
+        }
+
+        .car-description {
+            color: #666;
+            line-height: 1.9;
+        }
+
+        .spec-box {
+            padding: 18px 12px;
+            background: #f7f7f8;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .spec-box i {
+            color: var(--main-color);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .spec-label {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-weight: bold;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-danger {
+            background: var(--main-color);
+            border-color: var(--main-color);
+        }
+
+        .btn-danger:hover {
+            background: #c92533;
+            border-color: #c92533;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-list i {
+            color: #198754;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #0b0e11;
+            color: #aaa;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        @media (max-width: 767px) {
+            .car-main-image {
+                min-height: 240px;
+                max-height: 300px;
+            }
+
+            .car-price {
+                font-size: 1.7rem;
+            }
+
+            .details-content {
+                padding: 22px !important;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
+      <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand fs-3 fw-bold" href="./omar.html">
+                <i class="bi bi-car-front-fill text-danger"></i>
+                Omar <span>Cars</span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./omar.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./product.html">Products</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="#products"
+                   class="btn btn-danger ms-lg-3 mt-3 mt-lg-0">
+                    Explore Cars
+                </a>
+            </div>
+
+        </div>
+    </nav>
+    <main class="container py-4 py-md-5">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="./index.html">Home</a>
+                </li>
+
+                <li class="breadcrumb-item">
+                    <a href="./product.html#products">Cars</a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">
+                    Car Details
+                </li>
+            </ol>
+        </nav>
+
+        <!-- Main Car Details -->
+        <section class="details-card mb-4">
+            <div class="row g-0">
+
+                <!-- Car Image -->
+                <div class="col-lg-6">
+                    <img
+                        id="carImage"
+                        src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85"
+                        alt="Car for sale"
+                        class="car-main-image"
+                    >
+                </div>
+
+                <!-- Car Information -->
+                <div class="col-lg-6">
+                    <div class="details-content p-4 p-lg-5">
+
+                        <span class="badge text-bg-danger mb-3" id="carBadge">
+                            Featured
+                        </span>
+
+                        <h1 class="fw-bold mb-3" id="carName">
+                            Chevrolet Camaro
+                        </h1>
+
+                        <p class="text-secondary">
+                            <i class="bi bi-geo-alt text-danger"></i>
+                            Omar Cars Showroom
+                        </p>
+
+                        <div class="car-price mb-3" id="carPrice">
+                            $32,000
+                        </div>
+
+                        <p class="car-description" id="carDescription">
+                            Discover a sporty car with bold styling,
+                            exciting performance, and a comfortable interior.
+                            An excellent choice for drivers who love a
+                            dynamic driving experience.
+                        </p>
+
+                        <hr>
+
+                        <!-- Specifications -->
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-6">
+                                <div class="spec-box text-center">
+                                    <i class="bi bi-calendar3 d-block"></i>
+                                    <span class="spec-label">Model Year</span>
+                                    <span class="spec-value" id="carYear">2023</span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="spec-box text-center">
+                                    <i class="bi bi-speedometer2 d-block"></i>
+                                    <span class="spec-label">Mileage</span>
+                                    <span class="spec-value" id="carMileage">15,000 km</span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="spec-box text-center">
+                                    <i class="bi bi-fuel-pump d-block"></i>
+                                    <span class="spec-label">Fuel Type</span>
+                                    <span class="spec-value" id="carFuel">Petrol</span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="spec-box text-center">
+                                    <i class="bi bi-gear d-block"></i>
+                                    <span class="spec-label">Transmission</span>
+                                    <span class="spec-value" id="carTransmission">Automatic</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2">
+                            <a
+                                id="whatsappButton"
+                                href="https://wa.me/970XXXXXXXXX"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-danger btn-lg"
+                            >
+                                <i class="bi bi-whatsapp me-2"></i>
+                                Contact Us on WhatsApp
+                            </a>
+
+                            <a
+                                href="./product.html#products"
+                                class="btn btn-outline-dark btn-lg"
+                            >
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Back to All Cars
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Description and Features -->
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <section class="section-card h-100">
+                    <h3 class="fw-bold mb-3">About This Car</h3>
+
+                    <p class="car-description" id="longDescription">
+                        This vehicle combines attractive design,
+                        practical features, and an enjoyable driving
+                        experience. Contact us for further information,
+                        availability, and an opportunity to view the car.
+                    </p>
+
+                    <h5 class="fw-bold mt-4">Key Features</h5>
+
+                    <ul class="feature-list mt-3" id="featureList">
+                        <li><i class="bi bi-check-circle-fill"></i> Modern exterior design</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Comfortable interior</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Air conditioning</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Safety features</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Contact us to confirm specifications</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="col-lg-5">
+                <section class="section-card h-100">
+                    <h3 class="fw-bold mb-3">Interested in This Car?</h3>
+
+                    <p class="car-description">
+                        Want to know more about the vehicle, arrange a visit,
+                        or discuss the price? Contact our team and mention
+                        the car you're interested in.
+                    </p>
+
+                    <div class="bg-light rounded-3 p-3 mb-3">
+                        <span class="text-secondary d-block mb-1">
+                            Vehicle
+                        </span>
+
+                        <strong id="contactCarName">Chevrolet Camaro</strong>
+                    </div>
+
+                    <div class="bg-light rounded-3 p-3 mb-4">
+                        <span class="text-secondary d-block mb-1">
+                            Listed Price
+                        </span>
+
+                        <strong class="text-danger" id="contactCarPrice">
+                            $32,000
+                        </strong>
+                    </div>
+
+                    <a
+                        id="whatsappButton2"
+                        href="https://wa.me/970XXXXXXXXX"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-success w-100 btn-lg"
+                    >
+                        <i class="bi bi-whatsapp me-2"></i>
+                        Ask About This Car
+                    </a>
+                </section>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 mt-4">
+        <div class="container text-center">
+            <h5 class="text-white fw-bold">
+                <i class="bi bi-car-front-fill text-danger"></i>
+                Omar Cars
+            </h5>
+
+            <p class="mb-2">
+                Your journey to the perfect car starts here.
+            </p>
+
+            <p class="mb-0 small">
+                &copy; 2026 Omar Cars. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Car Details JavaScript -->
+    <script>
+        // Replace this number with your WhatsApp number.
+        const whatsappNumber = "970XXXXXXXXX";
+
+        // Car data
+        const cars = {
+            camaro: {
+                name: "Chevrolet Camaro",
+                price: "$32,000",
+                image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",
+                badge: "Featured",
+                year: "2023",
+                mileage: "15,000 km",
+                fuel: "Petrol",
+                transmission: "Automatic",
+                description: "Discover a sporty car with bold styling, exciting performance, and a comfortable interior. An excellent choice for drivers who love a dynamic driving experience.",
+                longDescription: "The Chevrolet Camaro offers a distinctive sporty look and an engaging driving experience. Explore its design, interior, and specifications, and contact us to confirm availability and arrange a viewing.",
+                features: [
+                    "Sporty exterior design",
+                    "Comfortable interior",
+                    "Air conditioning",
+                    "Modern infotainment",
+                    "Safety features"
+                ]
+            },
+
+            mercedes: {
+                name: "Mercedes-Benz",
+                price: "$38,500",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",
+                badge: "Popular",
+                year: "2022",
+                mileage: "22,000 km",
+                fuel: "Petrol",
+                transmission: "Automatic",
+                description: "Enjoy premium styling, elegant details, and a comfortable driving experience for everyday journeys.",
+                longDescription: "This Mercedes-Benz is presented as a luxury option for drivers looking for comfort and refined styling. Contact our showroom to confirm the exact model, engine, equipment, and availability.",
+                features: [
+                    "Elegant exterior styling",
+                    "Premium-style interior",
+                    "Comfortable seating",
+                    "Modern technology",
+                    "Driver assistance features"
+                ]
+            },
+
+            porsche: {
+                name: "Porsche 911",
+                price: "$95,000",
+                image: "https://images.unsplash.com/photo-1503376780353-7e66970bdfab?auto=format&fit=crop&w=1200&q=85",
+                badge: "Best Value",
+                year: "2024",
+                mileage: "8,000 km",
+                fuel: "Petrol",
+                transmission: "Automatic",
+                description: "Experience iconic sports-car design, responsive handling, and premium styling.",
+                longDescription: "The Porsche 911 is known for its distinctive silhouette and performance-focused design. Contact us to confirm the specific trim, equipment, vehicle history, and availability.",
+                features: [
+                    "Iconic sports-car styling",
+                    "Performance-focused design",
+                    "Premium cabin",
+                    "Modern infotainment",
+                    "Advanced safety systems"
+                ]
+            },
+
+            suv: {
+                name: "Family SUV",
+                price: "$29,500",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",
+                badge: "Family Choice",
+                year: "2023",
+                mileage: "18,000 km",
+                fuel: "Petrol",
+                transmission: "Automatic",
+                description: "A versatile SUV designed for family journeys, everyday driving, and extra passenger space.",
+                longDescription: "This family SUV offers a practical body style for drivers who value space and versatility. Contact us for the exact make, model, trim, and equipment details.",
+                features: [
+                    "Spacious cabin",
+                    "Practical luggage space",
+                    "Comfortable seating",
+                    "Air conditioning",
+                    "Family-friendly design"
+                ]
+            },
+
+            sedan: {
+                name: "Modern Sedan",
+                price: "$21,000",
+                image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85",
+                badge: "Great Choice",
+                year: "2022",
+                mileage: "25,000 km",
+                fuel: "Petrol",
+                transmission: "Automatic",
+                description: "A comfortable and practical sedan for daily commuting, business, and city driving.",
+                longDescription: "This sedan is a practical option for drivers looking for a comfortable everyday vehicle. Contact our team to confirm the manufacturer, model, specifications, and vehicle condition.",
+                features: [
+                    "Practical sedan design",
+                    "Comfortable interior",
+                    "Air conditioning",
+                    "Everyday driving comfort",
+                    "Useful storage space"
+                ]
+            },
+
+            electric: {
+                name: "Electric Car",
+                price: "$35,000",
+                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85",
+                badge: "Electric",
+                year: "2024",
+                mileage: "5,000 km",
+                fuel: "Electric",
+                transmission: "Automatic",
+                description: "Explore modern electric driving with quiet operation and innovative technology.",
+                longDescription: "This electric vehicle represents a modern approach to everyday driving. Contact us to confirm the exact model, battery capacity, estimated range, charging options, and warranty.",
+                features: [
+                    "Electric powertrain",
+                    "Quiet driving experience",
+                    "Modern technology",
+                    "Convenient everyday use",
+                    "Battery details available on request"
+                ]
+            }
+        };
+
+        // Read the car ID from the URL.
+        const params = new URLSearchParams(window.location.search);
+        const carId = params.get("car") || "camaro";
+        const car = cars[carId] || cars.camaro;
+
+        // Display the selected car.
+        document.title = car.name + " | Omar Cars";
+
+        document.getElementById("carName").textContent = car.name;
+        document.getElementById("carPrice").textContent = car.price;
+        document.getElementById("carImage").src = car.image;
+        document.getElementById("carImage").alt = car.name;
+        document.getElementById("carBadge").textContent = car.badge;
+        document.getElementById("carYear").textContent = car.year;
+        document.getElementById("carMileage").textContent = car.mileage;
+        document.getElementById("carFuel").textContent = car.fuel;
+        document.getElementById("carTransmission").textContent = car.transmission;
+        document.getElementById("carDescription").textContent = car.description;
+        document.getElementById("longDescription").textContent = car.longDescription;
+        document.getElementById("contactCarName").textContent = car.name;
+        document.getElementById("contactCarPrice").textContent = car.price;
+
+        // Build the features list safely.
+        const featureList = document.getElementById("featureList");
+        featureList.replaceChildren();
+
+        car.features.forEach(function(feature) {
+            const li = document.createElement("li");
+            const icon = document.createElement("i");
+
+            icon.className = "bi bi-check-circle-fill";
+            icon.setAttribute("aria-hidden", "true");
+
+            li.append(icon, document.createTextNode(" " + feature));
+            featureList.appendChild(li);
+        });
+
+        // Prepare WhatsApp links with the selected car details.
+        const message = encodeURIComponent(
+            "Hello Omar Cars! I am interested in the " +
+            car.name + " listed at " + car.price +
+            ". Please send me more information."
+        );
+
+        const whatsappURL =
+            "https://wa.me/" + whatsappNumber + "?text=" + message;
+
+        document.getElementById("whatsappButton").href = whatsappURL;
+        document.getElementById("whatsappButton2").href = whatsappURL;
+    </script>
+
+</body>
+</html>

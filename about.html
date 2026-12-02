@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Omar Cars</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#111111">
+    <style>
+        :root {
+            --main-color: #e63946;
+            --dark-color: #101418;
+            --light-bg: #f5f6f8;
+        }
+
+        body { font-family: Arial, sans-serif; background: var(--light-bg); color: #222; }
+        .navbar { background: var(--dark-color); }
+        .navbar-brand span { color: var(--main-color); }
+        .navbar .nav-link { color: #ddd; transition: .3s; }
+        .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--main-color); }
+
+        .btn-danger { background: var(--main-color); border-color: var(--main-color); }
+        .btn-danger:hover { background: #c92533; border-color: #c92533; }
+
+        .page-hero {
+            background: linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.4)),
+            url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85") center/cover;
+            padding: 85px 0;
+            color: white;
+        }
+
+        .page-hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; }
+        .page-hero h1 span { color: var(--main-color); }
+        .section-title { font-weight: 800; }
+        .section-description { color: #777; }
+
+        .about-image {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 30px 22px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            transition: .3s;
+        }
+
+        .feature-card:hover { transform: translateY(-6px); }
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #fff0f1;
+            color: var(--main-color);
+            font-size: 28px;
+        }
+
+        .stats-section { background: var(--dark-color); color: white; }
+        .stat-number { color: var(--main-color); font-size: 2.4rem; font-weight: 800; }
+        .check-icon { color: var(--main-color); }
+
+        footer { background: #0b0e11; color: #aaa; }
+        footer a { color: #ddd; text-decoration: none; }
+        footer a:hover { color: var(--main-color); }
+
+        @media (max-width: 767px) {
+            .page-hero { text-align: center; padding: 65px 0; }
+            .about-image { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
+<!-- nav -->
+   <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand fs-3 fw-bold" href="./omar.html">
+                <i class="bi bi-car-front-fill text-danger"></i>
+                Omar <span>Cars</span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./omar.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./product.html">Products</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="#products"
+                   class="btn btn-danger ms-lg-3 mt-3 mt-lg-0">
+                    Explore Cars
+                </a>
+            </div>
+
+        </div>
+    </nav>
+<header class="page-hero">
+    <div class="container">
+        <p class="text-danger fw-bold text-uppercase mb-2">Get to Know Us</p>
+        <h1>About <span>Omar Cars</span></h1>
+        <p class="mt-4 mb-0 text-light">
+            Your trusted destination for discovering the right car
+            for your lifestyle, needs, and budget.
+        </p>
+    </div>
+</header>
+
+<main>
+<section class="container py-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <img class="about-image"
+                 src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1000&q=85"
+                 alt="Premium car at Omar Cars" loading="lazy">
+        </div>
+
+        <div class="col-lg-6">
+            <p class="text-danger fw-bold text-uppercase">Who We Are</p>
+            <h2 class="section-title display-6 mb-4">Helping You Find the Right Car</h2>
+
+            <p class="text-muted">
+                At Omar Cars, we believe choosing a car should be a simple
+                and enjoyable experience. Our collection brings together
+                different vehicle styles and price ranges to help you
+                explore the options that suit you best.
+            </p>
+
+            <p class="text-muted">
+                Whether you're looking for a sporty car, a comfortable
+                family SUV, or a modern electric vehicle, we're here to
+                help you learn more about your options.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li class="mb-3"><i class="bi bi-check-circle-fill check-icon me-2"></i> A variety of vehicle options</li>
+                <li class="mb-3"><i class="bi bi-check-circle-fill check-icon me-2"></i> Clear vehicle information and prices</li>
+                <li class="mb-3"><i class="bi bi-check-circle-fill check-icon me-2"></i> Friendly customer support</li>
+                <li class="mb-3"><i class="bi bi-check-circle-fill check-icon me-2"></i> Help finding a car for your budget</li>
+            </ul>
+
+            <a href="./products.html" class="btn btn-danger btn-lg mt-2">
+                <i class="bi bi-car-front me-2"></i> Explore Our Cars
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-danger fw-bold text-uppercase">Why Choose Us?</p>
+            <h2 class="section-title display-6">The Omar Cars Difference</h2>
+            <p class="section-description">A simple approach to finding your next vehicle.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                    <h5 class="fw-bold">Quality & Transparency</h5>
+                    <p class="text-muted mb-0">
+                        Review available vehicle details and ask questions
+                        before making your decision.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-cash-stack"></i></div>
+                    <h5 class="fw-bold">Competitive Options</h5>
+                    <p class="text-muted mb-0">
+                        Compare different vehicles and find an option
+                        that works with your budget.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-headset"></i></div>
+                    <h5 class="fw-bold">Customer Support</h5>
+                    <p class="text-muted mb-0">
+                        Get in touch with our team for more information
+                        about vehicles in our collection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-number"><i class="bi bi-car-front"></i></div>
+                <h6 class="fw-bold">Vehicle Variety</h6>
+                <p class="text-white-50 mb-0">Options for different needs</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-number"><i class="bi bi-tags"></i></div>
+                <h6 class="fw-bold">Clear Pricing</h6>
+                <p class="text-white-50 mb-0">Compare listed prices</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-number"><i class="bi bi-chat-dots"></i></div>
+                <h6 class="fw-bold">Direct Contact</h6>
+                <p class="text-white-50 mb-0">Ask us about available cars</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-number"><i class="bi bi-heart"></i></div>
+                <h6 class="fw-bold">Customer Focus</h6>
+                <p class="text-white-50 mb-0">Your needs come first</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="p-4 p-md-5 rounded-4 text-white text-center" style="background:#101418">
+        <h2 class="fw-bold">Let's Find Your Next Car</h2>
+        <p class="text-white-50">Explore our collection or talk to our team today.</p>
+        <a href="./contact.html" class="btn btn-danger btn-lg me-2 mb-2">Contact Us</a>
+        <a href="./products.html" class="btn btn-outline-light btn-lg mb-2">View Products</a>
+    </div>
+</section>
+</main>
+
+<footer class="py-4">
+    <div class="container">
+        <div class="row align-items-center text-center text-md-start g-3">
+            <div class="col-md-6">
+                <h5 class="text-white fw-bold"><i class="bi bi-car-front-fill text-danger"></i> Omar Cars</h5>
+                <p class="mb-0">Your journey to the perfect car starts here.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="./index.html" class="me-3">Home</a>
+                <a href="./products.html" class="me-3">Products</a>
+                <a href="./about.html" class="me-3">About</a>
+                <a href="./contact.html">Contact</a>
+                <p class="mt-3 mb-0">&copy; 2026 Omar Cars. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
